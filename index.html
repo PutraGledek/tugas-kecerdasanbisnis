@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Dashboard - E-commerce Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <h2>CRM Dashboard</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-section="overview"><i class="fas fa-home"></i> Ringkasan</li>
+                    <li data-section="sales"><i class="fas fa-shopping-cart"></i> Penjualan</li>
+                    <li data-section="mba"><i class="fas fa-box-open"></i> Market Basket</li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-selector">
+                    <label for="theme-select"><i class="fas fa-palette"></i> Ubah Theme</label>
+                    <select id="theme-select">
+                        <option value="light">Light Mode</option>
+                        <option value="dark">Dark Mode</option>
+                        <option value="oceanic">Oceanic Trust</option>
+                        <option value="emerald">Emerald Growth</option>
+                        <option value="sunset">Vibrant Sunset</option>
+                        <option value="slate">Minimalist Slate</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Dashboard Analitik E-commerce</h1>
+                    <p id="current-date-range">Data: 1 April 2024 - 25 Mei 2024</p>
+                </div>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Provinsi</label>
+                        <select id="filter-provinsi">
+                            <option value="all">Semua Provinsi</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="filter-status">
+                            <option value="all">Semua Status</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Batal">Batal</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <div id="section-overview" class="dashboard-section">
+                <section class="kpi-section">
+                    <div class="kpi-card">
+                        <div class="kpi-icon blue"><i class="fas fa-money-bill-wave"></i></div>
+                        <div class="kpi-info">
+                            <h3>Total Penjualan</h3>
+                            <p id="kpi-total-sales">Rp 0</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon green"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="kpi-info">
+                            <h3>Total Pesanan</h3>
+                            <p id="kpi-total-orders">0</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon orange"><i class="fas fa-undo"></i></div>
+                        <div class="kpi-info">
+                            <h3>Total Retur</h3>
+                            <p id="kpi-total-returned">0</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon red"><i class="fas fa-times-circle"></i></div>
+                        <div class="kpi-info">
+                            <h3>Tingkat Pembatalan</h3>
+                            <p id="kpi-cancel-rate">0%</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-grid">
+                    <div class="chart-container main-chart">
+                        <h3>Tren Penjualan Periodik (Harian)</h3>
+                        <canvas id="salesTrendChart"></canvas>
+                    </div>
+                    <div class="chart-container side-chart">
+                        <h3>Metode Pembayaran Terpopuler</h3>
+                        <canvas id="paymentMethodChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Category Scorecard -->
+            <div id="section-sales" class="dashboard-section hidden">
+                <section class="data-section">
+                    <div class="section-header">
+                        <h3>Scorecard Kategori Produk</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="category-table">
+                            <thead>
+                                <tr>
+                                    <th>Kategori</th>
+                                    <th>Jumlah Terjual</th>
+                                    <th>Total Pendapatan</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="category-tbody">
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Market Basket Analysis -->
+            <div id="section-mba" class="dashboard-section hidden">
+                <section class="mba-section" id="mba-results">
+                    <div class="section-header">
+                        <h3>Market Basket Analysis (Bundling Penjualan)</h3>
+                        <span class="badge">Algorithm: FP-Growth</span>
+                    </div>
+                    <div class="mba-grid">
+                        <div class="mba-info-card">
+                            <h4>Wawasan Strategis</h4>
+                            <p>Berdasarkan analisis pola pembelian, berikut adalah pasangan produk yang paling sering dibeli bersama. Gunakan data ini untuk membuat promo bundling atau penempatan produk yang berdekatan.</p>
+                            <div id="mba-rules-container" class="mba-rules">
+                                <!-- JS injected rules -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
