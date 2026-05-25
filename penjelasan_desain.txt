@@ -1,0 +1,31 @@
+PENJELASAN PEMILIHAN DESAIN (DESIGN.MD)
+DASHBOARD CRM E-COMMERCE INDONESIA
+
+Dokumen ini menjelaskan alasan teknis dan psikologis di balik pemilihan elemen desain yang tercantum dalam DESIGN.md untuk proyek Dashboard CRM.
+
+1. ALASAN PENGGUNAAN FORMAT DESIGN.MD
+- Standardisasi: Menjadi acuan tunggal (Single Source of Truth) untuk seluruh elemen visual sehingga konsistensi terjaga antara kode HTML, CSS, dan JS.
+- Efisiensi AI: Format Markdown sangat mudah dibaca dan dipahami oleh AI Assistant untuk menerapkan gaya desain secara otomatis.
+- Pemisahan Logika: Memisahkan urusan estetika dari logika fungsional, memudahkan perubahan tema tanpa merusak fitur utama aplikasi.
+
+2. FILOSOFI PEMILIHAN TEMA (PALETTE)
+- Light & Dark (Dasar): Menyediakan standar kenyamanan visual universal untuk kondisi pencahayaan yang berbeda (siang/malam).
+- Oceanic Trust: Menggunakan warna biru/cyan untuk memberikan kesan profesionalisme, keamanan data, dan kepercayaan yang krusial dalam sistem CRM.
+- Emerald Growth: Hijau dipilih untuk melambangkan pertumbuhan bisnis, stabilitas finansial, dan kesuksesan transaksi e-commerce.
+- Vibrant Sunset: Oranye dan ungu memberikan kesan energik, kreatif, dan dinamis, cocok untuk tim marketing yang fokus pada kampanye agresif.
+- Minimalist Slate: Abu-abu kebiruan memberikan kesan modern, bersih, dan tidak melelahkan mata untuk penggunaan dashboard dalam waktu lama.
+
+3. TIPOGRAFI (FONT INTER)
+- Alasan: Font 'Inter' dipilih karena tingkat keterbacaan (readability) yang sangat tinggi pada layar digital, terutama untuk data angka dan tabel yang padat di dalam dashboard.
+- Hierarki: Penggunaan font-weight 700 untuk heading membantu pengguna mengidentifikasi poin utama secara instan.
+
+4. KOMPONEN UI (CARDS & TRANSITIONS)
+- Cards (Border Radius 12px): Memberikan kesan modern dan ramah pengguna (user-friendly), menjauhkan kesan kaku dari dashboard analitik tradisional.
+- Shadows: Memberikan kedalaman visual (depth) sehingga elemen penting terlihat lebih menonjol dibandingkan background.
+- Transitions (0.4s ease): Menambahkan aspek "feeling" premium saat berpindah fitur atau mengubah filter, sehingga aplikasi terasa lebih responsif dan hidup.
+
+5. VISUALISASI DATA (CHART COLORS)
+- Alasan: Warna chart dikalibrasi secara manual (seperti Oranye untuk ShopeePay dan Hijau untuk COD) agar selaras dengan identitas asli layanan tersebut di dunia nyata, mengurangi beban kognitif pengguna saat membaca data.
+
+Dibuat untuk: Tugas Kuis Kelompok Kecerdasan Bisnis SMT 6
+Tanggal: 25 Mei 2026
